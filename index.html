@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unfinished Demos Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      background: #0a0a0c;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      position: absolute;
+      top: 38px;
+      left: 54px;
+      font-size: 2.2em;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 24px #222;
+      z-index: 10;
+      user-select: none;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: row;
+      gap: 42px;
+      padding: 120px 54px 48px 54px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      min-height: 60vh;
+    }
+    .demo-cell {
+      background: #181820;
+      border-radius: 22px;
+      box-shadow: 0 0 48px #000a;
+      min-width: 380px;
+      max-width: 440px;
+      padding: 36px 28px 30px 28px;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .demo-cell:hover {
+      box-shadow: 0 0 64px #1af3f377;
+    }
+    .demo-title {
+      font-size: 1.3em;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .demo-desc {
+      font-size: 1em;
+      color: #d8d9e8;
+      margin-bottom: 22px;
+      min-height: 48px;
+      line-height: 1.4;
+    }
+    .demo-preview {
+      background: #222;
+      border-radius: 10px;
+      width: 100%;
+      min-height: 120px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 16px #111;
+      overflow: hidden;
+    }
+    .demo-actions {
+      display: flex;
+      gap: 11px;
+      margin-top: 10px;
+    }
+    .action-btn {
+      background: #fff;
+      color: #181820;
+      border: none;
+      border-radius: 7px;
+      font-weight: 500;
+      padding: 8px 19px;
+      cursor: pointer;
+      font-size: 1em;
+      box-shadow: 0 1px 8px #1af3f355;
+      transition: background 0.2s;
+    }
+    .action-btn:active {
+      background: #1af3f3;
+      color: #181820;
+    }
+    .remix-cell {
+      background: linear-gradient(90deg, #181820 55%, #1af3f3 110%);
+      color: #181820;
+      border-radius: 24px;
+      min-width: 330px;
+      max-width: 330px;
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      margin-left: 22px;
+      box-shadow: 0 0 40px #1af3f377;
+    }
+    .remix-title {
+      font-size: 1.2em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .remix-btn {
+      background: #181820;
+      color: #1af3f3;
+      border: none;
+      border-radius: 7px;
+      font-weight: 600;
+      padding: 12px 32px;
+      cursor: pointer;
+      font-size: 1.1em;
+      margin-top: 18px;
+      box-shadow: 0 1px 10px #1af3f355;
+      transition: background 0.2s, color 0.2s;
+    }
+    .remix-btn:active {
+      background: #1af3f3;
+      color: #181820;
+    }
+    @media (max-width: 700px) {
+      .gallery { flex-direction: column; gap: 32px; padding: 100px 10px 30px 10px; }
+      .demo-cell, .remix-cell { min-width: 95vw; max-width: 98vw; }
+      header { left: 20px; top: 26px; font-size: 1.4em; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:700,500&display=swap">
+</head>
+<body>
+  <header>Unfinished Demos</header>
+  <div class="gallery" id="gallery">
+    <!-- Demo cells will be inserted here by JS -->
+  </div>
+  <script>
+    // Example demo data
+    const demos = [
+      {
+        title: "The Tinker — Ring of Embers",
+        desc: "A tiny world wakes when you speak in Verse. Polysemous story, playable seed.",
+        preview: `<canvas id='tinkerDemo' width='340' height='120' style='background:#0a0a0c;'></canvas>`,
+        actions: [
+          {label: "Open", href: "./public/tinker/tinker.html"},
+          {label: "Remix", onclick: () => alert("Remix coming soon!")}
+        ]
+      },
+      // Add more demo objects here!
+    ];
+
+    const gallery = document.getElementById('gallery');
+    for(const demo of demos) {
+      const cell = document.createElement('div');
+      cell.className = 'demo-cell';
+      cell.innerHTML = `
+        <div class="demo-title">${demo.title}</div>
+        <div class="demo-desc">${demo.desc}</div>
+        <div class="demo-preview">${demo.preview}</div>
+        <div class="demo-actions"></div>
+      `;
+      const actionsDiv = cell.querySelector('.demo-actions');
+      demo.actions.forEach(action => {
+        const btn = document.createElement('button');
+        btn.className = 'action-btn';
+        btn.textContent = action.label;
+        if (action.href) btn.onclick = ()=>window.open(action.href, "_blank");
+        if (action.onclick) btn.onclick = action.onclick;
+        actionsDiv.appendChild(btn);
+      });
+      gallery.appendChild(cell);
+
+      // Example: render canvas preview for Tinker
+      if(demo.title.includes('Tinker')) {
+        const ctx = cell.querySelector('#tinkerDemo').getContext('2d');
+        ctx.clearRect(0,0,340,120);
+        ctx.strokeStyle = "#f47e29";
+        ctx.lineWidth = 2;
+        for(let i=0;i<48;++i){
+          let angle = 2*Math.PI*i/48;
+          let r = 46 + (i%8)*2;
+          let x = 170 + r*Math.cos(angle);
+          let y = 60 + r*Math.sin(angle);
+          ctx.beginPath(); ctx.arc(x,y,5,0,2*Math.PI); ctx.fillStyle="#f47e29"; ctx.fill();
+        }
+        ctx.font = "bold 32px Inter";
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center";
+        ctx.fillText("tap",170,66);
+      }
+    }
+
+    // Add AI remix cell at end
+    const remixCell = document.createElement('div');
+    remixCell.className = 'remix-cell';
+    remixCell.innerHTML = `
+      <div class="remix-title">Remix or Create New</div>
+      <div>Let AI look for patterns and remix ideas across your demos.</div>
+      <button class="remix-btn" onclick="alert('Remix coming soon!')">Remix Demo</button>
+    `;
+    gallery.appendChild(remixCell);
+  </script>
+</body>
+</html>
